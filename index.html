@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    p {
+      color: black
+    }
+
+    .p-color {
+      color: red;
+    }
+
+    #p-color {
+      color: blue;
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <nav>
+    <div>
+      <a href="" class="nav-item">about</a>
+      <a href="" class="nav-item">store</a>
+    </div>
+
+    <div>
+      <a href="" class="nav-item">Gmail</a>
+      <a href="" class="nav-item">Image</a>
+    </div>
+    <!-- <img src="hello.jpeg" alt=""> -->
+  </nav>
+
+  <main>
+    <h1 id="headline" class="text-4xl">Google</h1>
+
+    <p id="p-color" class="p-color">This is test</p>
+    <p class="relative -right-10">Atomic CSS</p>
+
+    <ol>
+      <li>Item1</li>
+      <li>Item2</li>
+      <li>Item3</li>
+    </ol>
+    <ul>
+      <li>Item1</li>
+      <li>Item2</li>
+      <li>Item3</li>
+    </ul>
+
+    <form action="submit" method="get">
+      <div id="search-container">
+        <img src="hello.jpeg" style="width: 15px;" alt="" id="search-icon">
+
+        <input type="text" required id="searchbar">
+      </div>
+
+    </form>
+
+    
+
+    <div style="width:140vw; display:flex; flex-direction: row; justify-content: center; ">
+      <div style="width:60%;  display:flex">
+        <button type="button" style="width: 40%;">Google Search</button>
+        <button style="width: 60%;">I'm Feeling Lucky</button>
+      </div>
+       <div style="width:40%;  display:flex"></div>
+    </div>
+
+
+    <div  class="grid color-white grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-y-20 gap-x-40 justify-items-center">
+      <div>Item 1</div>
+      <div>Item 2</div>
+      <div>Item 3</div>
+      <div>Item 4</div>
+       <div >Item 1</div>
+      <div>Item 2</div>
+      <div>Item 3</div>
+      <div>Item 4</div>
+       <div>Item 1</div>
+      <div>Item 2</div>
+      <div>Item 3</div>
+      <div>Item 4</div>
+       <div>Item 1</div>
+      <div>Item 2</div>
+      <div>Item 3</div>
+      <div>Item 4</div>
+       <div>Item 1</div>
+      <div>Item 2</div>
+      <div>Item 3</div>
+      <div>Item 4</div>
+    </div>
+
+  </main>
+
+</body>
+
+</html>
