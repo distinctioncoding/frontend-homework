@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/e021f3f87f.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="big-container">
+        <div class="welcome-container">
+            <h1>Welcome to Paint Quoto System</h1>
+            <div class="line"></div>
+            <p class="text-under-line">Enjoy the system!</p>
+            
+        </div>
+        <form class="signInContainer">
+            <div class="signInContainer-part1">
+                <h2>Sign In</h2>
+                <p class="text-under-signIn">Enter details to sign in your account</p>
+            </div>
+            <div class="signInContainer-part2">
+                <div class="input-container">
+                    <label for="phoneNumber">Phone number</label>
+                    <input type="text" name="phoneNumber" id="phoneNumber" placeholder="Enter your phone number" />
+                </div>
+                <div class="input-container">
+                    <div class="password-above-text-div">
+                        <label for="password">Password</label>
+                        <a href="">Forgot?</a>
+                    </div>
+                    <div class="password-div">
+                        <input type="text" name="password" id="password" placeholder="Enter your password" />
+                        <i class="fa-solid fa-eye"></i>
+                    </div> 
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" name="login-checkBox" id="login-checkBox">
+                    <label for="login-checkBox">Remember Login</label>
+                </div>
+                <button class="sign-in-btn">Sign In</button>
+            </div>
+            <div class="signInContainer-part3">
+                <p>Don't have an account?<a class="sign-up-link" href="">Sign up</a></p>
+            </div>
+        </form>
+        <button class="dark-mode-toggle-btn" onclick="toggle()">Dark Mode</button>
+    </div>
+    <script>
+        function toggle() {
+            document.body.classList.toggle("dark")
+        }
+    </script>
+</body>
+
+</html>
