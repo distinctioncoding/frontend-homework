@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up • Paint Quote System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-photo">
+  <main class="shell">
+    <section class="hero" aria-labelledby="welcome-title">
+      <h1 id="welcome-title" class="hero-title">Welcome to Paint Quote System</h1>
+      <p class="hero-desc">
+        Consequat adipisicing ea do labore irure adipisicing occaecat cupidatat
+        excepteur duis mo
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="signup-title">
+      <div class="card-inner">
+        <h2 id="signup-title" class="card-title">Sign Up</h2>
+        <p class="card-subtitle">Enter details to create your account</p>
+
+        <form id="signup-form" class="form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required />
+            <small id="err-name" class="error" role="alert" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                   placeholder="Enter your phone number" required />
+            <small id="err-phone" class="error" role="alert" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="dulux">Dulux account</label>
+            <input id="dulux" name="dulux" type="text" placeholder="Enter your Dulux account" />
+            <small id="err-dulux" class="error" role="alert" aria-live="polite"></small>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Sign up</button>
+
+          <p class="footnote">
+            Already have an account?
+            <a href="#" class="link">Sign in</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+    <script>
+  /* File: app.js (inlined for demo) */
+  const PHONE_RE = /^\+?\d[\d\s()-]{7,}$/;
+
+  const form = document.getElementById('signup-form');
+  const fields = {
+    name: {
+      el: document.getElementById('name'),
+      err: document.getElementById('err-name'),
+      validate: (v) => v.trim() ? null : 'Name is required.',
+    },
+    phone: {
+      el: document.getElementById('phone'),
+      err: document.getElementById('err-phone'),
+      validate: (v) => {
+        const t = v.trim();
+        if (!t) return 'Phone number is required.';
+        if (!PHONE_RE.test(t)) return 'Enter a valid phone number (e.g. +61 123 456 789).';
+        return null;
+      },
+    },
+    dulux: {
+      el: document.getElementById('dulux'),
+      err: document.getElementById('err-dulux'),
+      validate: () => null,
+    },
+  };
+
+  function setError(el, errEl, message){
+    const bad = Boolean(message);
+    el.classList.toggle('is-error', bad);
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+
+    if (bad) {
+      el.setAttribute('aria-describedby', errEl.id);
+      errEl.textContent = message; 
+      errEl.classList.add('is-visible');
+    } else {
+      el.removeAttribute('aria-describedby');
+      errEl.classList.remove('is-visible');
+      errEl.textContent = '';
+    }
+  }
+
+  function validateField(key){
+    const { el, err, validate } = fields[key];
+    const msg = validate(el.value);
+    setError(el, err, msg);
+    return !msg;
+  }
+
+  function validateAll(){
+    let firstInvalid = null;
+    const ok = Object.keys(fields).every((k) => {
+      const valid = validateField(k);
+      if (!valid && !firstInvalid) firstInvalid = fields[k].el;
+      return valid;
+    });
+    return { ok, firstInvalid };
+  }
+
+  Object.values(fields).forEach(({ el }) => {
+    el.addEventListener('blur', () => validateField(el.id));
+    el.addEventListener('input', () => {
+      if (el.classList.contains('is-error')) validateField(el.id);
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    const { ok, firstInvalid } = validateAll();
+    if (!ok) {
+      e.preventDefault();
+      firstInvalid?.focus();
+    } else {
+      e.preventDefault();
+      alert('Form valid! (simulate submit)');
+    }
+  });
+  </script>
+</body>
+</html>
+
