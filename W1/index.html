@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up • Paint Quote System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-photo">
+  <main class="shell">
+    <section class="hero" aria-labelledby="welcome-title">
+      <h1 id="welcome-title" class="hero-title">Welcome to Paint Quote System</h1>
+      <p class="hero-desc">
+        Consequat adipisicing ea do labore irure adipisicing occaecat cupidatat
+        excepteur duis mo
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="signup-title">
+      <div class="card-inner">
+        <h2 id="signup-title" class="card-title">Sign Up</h2>
+        <p class="card-subtitle">Enter details to create your account</p>
+
+        <form id="signup-form" class="form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required />
+            <small id="err-name" class="error" role="alert" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                   placeholder="Enter your phone number" required />
+            <small id="err-phone" class="error" role="alert" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="dulux">Dulux account</label>
+            <input id="dulux" name="dulux" type="text" placeholder="Enter your Dulux account" />
+            <small id="err-dulux" class="error" role="alert" aria-live="polite"></small>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Sign up</button>
+
+          <p class="footnote">
+            Already have an account?
+            <a href="#" class="link">Sign in</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
