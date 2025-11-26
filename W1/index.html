@@ -52,85 +52,9 @@
     </section>
   </main>
 
-    <script>
-  /* File: app.js (inlined for demo) */
-  const PHONE_RE = /^\+?\d[\d\s()-]{7,}$/;
+  <!-- Toast -->
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
 
-  const form = document.getElementById('signup-form');
-  const fields = {
-    name: {
-      el: document.getElementById('name'),
-      err: document.getElementById('err-name'),
-      validate: (v) => v.trim() ? null : 'Name is required.',
-    },
-    phone: {
-      el: document.getElementById('phone'),
-      err: document.getElementById('err-phone'),
-      validate: (v) => {
-        const t = v.trim();
-        if (!t) return 'Phone number is required.';
-        if (!PHONE_RE.test(t)) return 'Enter a valid phone number (e.g. +61 123 456 789).';
-        return null;
-      },
-    },
-    dulux: {
-      el: document.getElementById('dulux'),
-      err: document.getElementById('err-dulux'),
-      validate: () => null,
-    },
-  };
-
-  function setError(el, errEl, message){
-    const bad = Boolean(message);
-    el.classList.toggle('is-error', bad);
-    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
-
-    if (bad) {
-      el.setAttribute('aria-describedby', errEl.id);
-      errEl.textContent = message; 
-      errEl.classList.add('is-visible');
-    } else {
-      el.removeAttribute('aria-describedby');
-      errEl.classList.remove('is-visible');
-      errEl.textContent = '';
-    }
-  }
-
-  function validateField(key){
-    const { el, err, validate } = fields[key];
-    const msg = validate(el.value);
-    setError(el, err, msg);
-    return !msg;
-  }
-
-  function validateAll(){
-    let firstInvalid = null;
-    const ok = Object.keys(fields).every((k) => {
-      const valid = validateField(k);
-      if (!valid && !firstInvalid) firstInvalid = fields[k].el;
-      return valid;
-    });
-    return { ok, firstInvalid };
-  }
-
-  Object.values(fields).forEach(({ el }) => {
-    el.addEventListener('blur', () => validateField(el.id));
-    el.addEventListener('input', () => {
-      if (el.classList.contains('is-error')) validateField(el.id);
-    });
-  });
-
-  form.addEventListener('submit', (e) => {
-    const { ok, firstInvalid } = validateAll();
-    if (!ok) {
-      e.preventDefault();
-      firstInvalid?.focus();
-    } else {
-      e.preventDefault();
-      alert('Form valid! (simulate submit)');
-    }
-  });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
-

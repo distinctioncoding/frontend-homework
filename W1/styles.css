@@ -168,3 +168,40 @@ html, body{
   .hero{ order: 1; max-width: 680px; justify-self: center; }
   .card{ order: 2; justify-self: center; }
 }
+
+/* Toast */
+#toast-root{
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  gap: 10px;
+  z-index: 9999;
+}
+.toast{
+  min-width: 260px;
+  max-width: 360px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid rgba(15,23,42,.1);
+  box-shadow: 0 10px 24px rgba(2,8,23,.16);
+  font: 14px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: toast-in .18s ease-out forwards, toast-out .2s ease-in forwards 4.2s;
+}
+.toast--success{ border-color: #05966933; box-shadow: 0 10px 24px rgba(5,150,105,.18); }
+.toast--error{ border-color: #dc262633; box-shadow: 0 10px 24px rgba(220,38,38,.18); }
+
+@keyframes toast-in{
+  to{ opacity:1; transform: translateY(0); }
+}
+@keyframes toast-out{
+  to{ opacity:0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .toast{ animation: none; opacity:1; transform:none; }
+}
