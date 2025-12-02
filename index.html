@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="bg-image sm">
+      <img src="bgi.png" alt="" />
+      <!--覆盖层-->
+      <div
+        class="cover flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 p-4 md:p-8"
+      >
+        <div
+          class="left-section max-w-[500px] md:mr-[70px] md:mb-20 mb-6 px-2 md:px-0"
+        >
+          <h1 class="font-bold">Welcome to Paint Quote System</h1>
+          <p class="whitespace-normal text-[17px]">
+            Consequat adipisicing ea do labore irrure adipisicing<br> occaecat
+            cupidatat excepteur duis mo
+          </p>
+        </div>
+        <div class="max-w-[150px]"></div>
+        <div class="right-section w-full max-w-[500px] md:mr-[100px]">
+          <h1>Sign Up</h1>
+          <p>Enter details to create your account</p>
+          <div class="input-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" placeholder="Enter your name" />
+          </div>
+          <div class="input-group">
+            <label for="phone">Phone number</label>
+            <input
+              type="text"
+              id="phone"
+              placeholder="Enter your phone number"
+            />
+          </div>
+          <div class="input-group">
+            <label for="dulux">Dulux account</label>
+            <input
+              type="text"
+              id="dulux"
+              placeholder="Enter your Dulux account"
+            />
+          </div>
+          <div id="btn-group">
+            <button>Sign up</button>
+          </div>
+          <div id="sign-in">
+            <p>Already have an account?<a href="" id="sign-in-link">Sign in</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script src="index.js"></script>
+</html>
