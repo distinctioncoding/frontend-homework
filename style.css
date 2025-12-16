@@ -1,0 +1,105 @@
+*{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.sign-up-page {
+    background-image: url("signup-background-image.png");
+    height: 100vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+    padding: 0 80px;
+}
+
+.sign-up-intro {
+    flex: 0.6;
+}
+
+.sign-up-intro {
+    color: #134d74;
+    font-size: 16px;
+    width: 307px;
+}
+
+.sign-up-intro h1 {
+    margin-bottom: 12px;
+    font-size: 26px;
+}
+
+.divider {
+    width: 395px;
+    border-top: 1.5px solid #134d74;
+    margin-bottom: 12px;
+}
+
+.sign-up-card {
+    max-width: 380px;
+    width: 100%;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    height: 430px;
+    padding: 30px;
+    margin: auto;
+}
+
+.sign-up-card h2 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.sign-up-card-subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: gray;
+}
+
+.sign-up-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sign-up-form label {
+    font-size: 14px;
+    color: #555;
+}
+
+.sign-up-form input {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.sign-up-form button {
+    margin-top: 16px;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0077a3;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.sign-up-footer-text {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    color: gray;
+}
+
+.sign-up-footer-text a {
+    text-decoration: none;
+}
+
+.sign-up-footer-text a:hover {
+    text-decoration: underline;
+}
