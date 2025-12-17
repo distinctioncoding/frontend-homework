@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="welcome-section">
+            <h1>Welcome to Paint Quote System</h1>
+            <div class="divider"></div>
+            <p>
+                Welcome to Paint Quote System. Welcome to Paint Quote System.
+        </div>
+
+        <div class="signup-card">
+            <div class="card-header">
+                <h2>Sign Up</h2>
+                <p>Enter details to create your account</p>
+            </div>
+
+            <form class="form" action="/submit" method="post">
+                <div class="form-group">
+                    <label for="name">Your name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="dulux-account">Dulux account</label>
+                    <input type="text" id="dulux-account" name="dulux_account" placeholder="Enter your Dulux account">
+                </div>
+
+                <button type="submit" class="btn-submit">Sign up</button>
+            </form>
+
+            <div class="card-footer">
+                <p>Already have an account? <a href="#">Sign in</a></p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
