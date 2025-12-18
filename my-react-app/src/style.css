@@ -1,0 +1,258 @@
+:root{
+    --bg: #f5f3ef;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --brand: #0d6ea8;
+    --brand-weak: #e0f2ff;
+    --panel: #ffffff;
+    --border: #e5e7eb;
+    --danger: #dc2626;
+    --danger-weak: #fee2e2;
+    --radius: 16px;
+    --shadow: 0 14px 40px rgba(2, 8, 23, .15);
+  }
+  
+  *,
+  *::before,
+  *::after{ box-sizing: border-box; }
+  
+  html, body{
+    height: 100%;
+    margin: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font: 16px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+          "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+  
+  .bg-photo{
+    background-image: url("bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .shell{
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.15fr 0.8fr;
+    align-items: center;
+    gap: 5px;
+    padding: 32px clamp(20px, 5vw, 48px);
+    backdrop-filter: saturate(1.05);
+  }
+  
+  .hero{
+    max-width: 620px;
+    justify-self: start;
+  }
+  .hero-title{
+    font-weight: 600;
+    font-size: clamp(28px, 2.2vw, 42px);
+    letter-spacing: .2px;
+    position: relative;
+    margin: 0;
+    display: inline-block;
+    color: #173b47;
+  }
+  .hero-title::after {
+    content: "";
+    display: block;
+    height: 1.8px;
+    margin: 15px 0 15px;
+    width: 100%;
+    background: currentColor;
+    opacity: .35;
+    border-radius: 2px;
+  }
+  .hero-desc{
+    margin: 0;
+    color: #173b47;
+    max-width: 46ch;
+  }
+  
+  /* card */
+  .card{
+    justify-self: end;
+    width: min(560px, 100%);
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(15,23,42,.05);
+    max-height: calc(100vh - 2 * var(--shell-vpad));
+    overflow: visible;
+
+    max-height: 80vh;
+    margin-right: 6vw;
+  }
+  .card-inner{
+    padding: 24px clamp(20px, 4vw, 36px);
+    overflow: visible;
+    max-height: none;
+  }
+  .card-title{
+    margin: 0 0 1vh;
+    text-align: center;
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 600;
+  }
+  .card-subtitle{
+    margin: 0 0 3vh;
+    text-align: center;
+    color: var(--muted);
+  }
+  
+  .form{ display: grid; gap: 12px; }
+  .field{ display: grid; gap: 8px; }
+  .field-row{ display:flex; align-items:center; }
+  .field label{ font-size: 14px; color: #374151; display:block; }
+  .field label .hint { float: right; }
+  .hint { float:right; color:var(--brand); text-decoration:none; font-size:13px; }
+  
+  /* inputs */
+  .field input{
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: #fff;
+    font-size: 15px;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  .field input::placeholder{ color: #9aa4b2; }
+  .field input:focus-visible{
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-weak);
+  }
+
+  /* input with icon (password eye) */
+  .input-with-icon { position: relative; }
+  .icon-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .icon-btn:focus { outline: none; }
+  
+  /* error (no placeholder when empty) */
+  .error{
+    display: block;
+    font-size: 13px;
+    color: #c62828;
+  }
+  .error.is-visible{ display: block; }
+  
+  .field input.is-error{
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px var(--danger-weak);
+  }
+
+  /* checkbox label */
+  .checkbox { 
+    font-size: 14px; 
+    color:#374151; 
+    display:flex; 
+    align-items:center; 
+    gap:8px; 
+    cursor:pointer; }
+  .checkbox input { width: 16px; height: 16px; }
+
+  
+  /* button */
+  .btn{
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 3vh;
+  }
+  .btn.full { width: 100%; }
+  .btn-primary{
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(2, 8, 23, .25);
+    transition: filter .15s ease, transform .02s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover{ filter: brightness(1.03); }
+  .btn-primary:active{ transform: translateY(1px); }
+  
+  .footnote{
+    margin: 12px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .link{ color: var(--brand); text-decoration: none; }
+  .link:hover{ text-decoration: underline; }
+  
+  /* responsive */
+  @media (max-width: 900px){
+    .shell{
+      --shell-vpad: 20px;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: var(--shell-vpad) 18px 40px;
+      backdrop-filter: none;
+    }
+    .hero{ order: 1; max-width: 680px; justify-self: center; }
+    .card{
+      order: 2;
+      justify-self: center;
+      width: 100%;
+      max-height: calc(100vh - 2 * var(--shell-vpad));
+      margin-right: 0;
+    }
+    .card-inner{
+      padding: 20px;
+    }
+  }
+  
+  /* Toast */
+  #toast-root { pointer-events: none; }
+  .toast {
+    display: inline-block;
+    pointer-events: auto;
+    min-width: 260px;
+    max-width: 360px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 10px 24px rgba(2,8,23,.16);
+    border: 1px solid transparent;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: toast-in .18s ease-out forwards, toast-out .2s ease-in forwards 4.2s;
+  }
+
+  .toast--success{
+    border-color: #05966933;
+    box-shadow: 0 10px 24px rgba(5,150,105,.18);
+  }
+  .toast--error{
+    border-color: #dc262633; 
+    box-shadow: 0 10px 24px rgba(220,38,38,.18);
+  }
+  
+  @keyframes toast-in{
+    to{ opacity:1; transform: translateY(0); }
+  }
+  @keyframes toast-out{
+    to{ opacity:0; transform: translateY(8px); }
+  }
+  
+  @media (prefers-reduced-motion: reduce){
+    .toast{ animation: none; opacity:1; transform:none; }
+  }
