@@ -14,16 +14,17 @@ body{
 }
 
 .container > section.first{
-    width:45vw;
-    height:100vh;
+    width:45%;
+    max-width:700px;
+    height:100%;
     display:flex;
     justify-content:center;
     align-items:center;
 }
 
 .container > section.second{
-    width:45vw;
-    height:100vh;
+    width:45%;
+    height:100%;
     display:flex;
     justify-content:center;
     align-items:center;
@@ -97,18 +98,19 @@ form h1{
     text-align:center;
 }
 
-div.form{
+div.card{
     background-color:white;
     border-radius:10px;
     width:80%;
-    height:70%;
+    height:fit-content;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    overflow:hidden;
 }
 
 form{
     display:flex;
-    justify-content:space-between;
     flex-direction:column;
+    gap: 10px;
     align-items:center;
     height:100%;
 }
